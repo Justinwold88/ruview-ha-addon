@@ -29,7 +29,12 @@ ARG RUVIEW_COMMIT=unknown
 
 # curl and jq: the start script reads the options and asks the Supervisor
 # for the MQTT broker. ca-certificates: MQTT over TLS.
+# apt-get upgrade applies the Debian security updates published since the
+# base image was built: Docker Hub's bookworm-slim can lag them (on
+# 2026-12-03 RuView's own image had six fixed HIGH findings in PAM, zlib and
+# zstd without this; RuView#98).
 RUN apt-get update \
+ && apt-get upgrade -y --no-install-recommends \
  && apt-get install -y --no-install-recommends ca-certificates curl jq \
  && rm -rf /var/lib/apt/lists/*
 
