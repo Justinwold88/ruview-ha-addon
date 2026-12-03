@@ -32,9 +32,10 @@ ARG RUVIEW_COMMIT=unknown
 # apt-get upgrade applies the Debian security updates published since the
 # base image was built: Docker Hub's bookworm-slim can lag them (on
 # 2026-12-03 RuView's own image had six fixed HIGH findings in PAM, zlib and
-# zstd without this; RuView#98).
+# zstd without this; RuView#98). --with-new-pkgs lets an update that needs a
+# new dependency install it instead of being held back; nothing is removed.
 RUN apt-get update \
- && apt-get upgrade -y --no-install-recommends \
+ && apt-get upgrade -y --with-new-pkgs --no-install-recommends \
  && apt-get install -y --no-install-recommends ca-certificates curl jq \
  && rm -rf /var/lib/apt/lists/*
 
