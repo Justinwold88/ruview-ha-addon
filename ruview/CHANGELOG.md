@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.1
+
+- The image now applies Debian's security updates when it is built. The
+  `debian:bookworm-slim` base on Docker Hub can lag them: on 2026-12-03,
+  RuView's own image built the same way had six fixed HIGH findings (PAM,
+  zlib, zstd).
+- Same RuView build as 0.1.0
+  ([Justinwold88/RuView@de4a8c54](https://github.com/Justinwold88/RuView/commit/de4a8c54d1cd89bd2fc5a34e0e2bab808c0ce344)),
+  same options and behaviour.
+
 ## 0.1.0
 
 First release (experimental).
