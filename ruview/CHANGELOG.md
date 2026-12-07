@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.2
+
+- Add a least-privilege AppArmor profile (`ruview/apparmor.txt`) restricting
+  execution to `ruview-run`, `dash`, `curl`, `jq`, and `sensing-server`, with
+  writes limited to `/data` and `/tmp` and zero Linux capabilities.
+- Clean the APT archive cache (`apt-get clean`) in the runtime image layer.
+
 ## 0.1.1
 
 - The image now applies Debian's security updates when it is built. The
